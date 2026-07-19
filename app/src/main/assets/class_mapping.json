@@ -1,0 +1,35 @@
+{
+  "fruit_classes": {
+    "0": "Apple",
+    "1": "Banana",
+    "2": "Grape",
+    "3": "Mango",
+    "4": "Orange"
+  },
+  "condition_classes": {
+    "0": "Formalin-mixed",
+    "1": "Fresh",
+    "2": "Rotten"
+  },
+  "combined_classes_15way": [
+    "Apple-Formalin-mixed",
+    "Apple-Fresh",
+    "Apple-Rotten",
+    "Banana-Formalin-mixed",
+    "Banana-Fresh",
+    "Banana-Rotten",
+    "Grape-Formalin-mixed",
+    "Grape-Fresh",
+    "Grape-Rotten",
+    "Mango-Formalin-mixed",
+    "Mango-Fresh",
+    "Mango-Rotten",
+    "Orange-Formalin-mixed",
+    "Orange-Fresh",
+    "Orange-Rotten"
+  ],
+  "notes": {
+    "combined_class_naming": "combined class = f'{fruit}-{condition}', split on the FIRST hyphen only (Formalin-mixed itself contains a hyphen)",
+    "safety_critical_class": "condition index 0 (Formalin-mixed) is the safety-critical class"
+  }
+}

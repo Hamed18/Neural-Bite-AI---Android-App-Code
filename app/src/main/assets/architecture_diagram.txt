@@ -1,0 +1,53 @@
+NEURAL BITE - MOBILE APP ARCHITECTURE DIAGRAM
+=============================================
+
+[ UI LAYER (Jetpack Compose) ]
+-------------------------------
+      ^               ^
+      | (State)       | (Events)
+      v               v
+[ VIEWMODEL LAYER (MVVM) ]
+--------------------------
+      |               |
+      | (Requests)    | (Data Streams)
+      v               v
+[ DOMAIN / ENGINE LAYER ]
+-------------------------
+      |               |
+      +-------+-------+
+              |
+              v
+[ DATA LAYER (Local & Remote) ]
+-------------------------------
+
+DETAILED COMPONENT BREAKDOWN:
+=============================
+
+1. UI LAYER (Composables):
+   - HomeScreen: Scan UI, Fruit Selector, Feature Cards.
+   - ChatScreenRag: Guided intake UI, Markdown chat bubbles.
+   - ResultCard: Diagnostic display, Heatmap visualization.
+
+2. VIEWMODEL LAYER:
+   - ChatViewModel: Manages RAG state machine, User intake flow.
+   - HomeScreen Logic: Manages image selection & classification triggers.
+
+3. ENGINE LAYER:
+   - RAGEngine: Logic for Semantic Search + Knowledge Retrieval.
+   - ImageClassifier: TFLite Inference, Heatmap Generation, Quality Checks.
+
+4. DATA LAYER (Sources):
+   - Room Database: Local storage for UserProfile & ChatMessage.
+   - TFLite Model: Local binary (fruit_classifier.tflite).
+   - Knowledge Base: Local JSON vector store (knowledge_vectors.json).
+   - Hugging Face API: Remote LLM & Embedding generation.
+
+DATA FLOW EXAMPLE (RAG CHAT):
+=============================
+User Typed -> ChatViewModel -> RAGEngine -> Vector Search (Local JSON)
+                                     |
+                                     v
+                        Hugging Face API (Remote LLM)
+                                     |
+                                     v
+User Screen <- (Flow) <- ChatViewModel <- Result
